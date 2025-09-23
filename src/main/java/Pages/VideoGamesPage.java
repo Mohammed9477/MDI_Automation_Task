@@ -54,7 +54,6 @@ public class VideoGamesPage {
         if (ElementHelper.isElementVisible(product, priceFromContainer)) {
             String priceText = ElementHelper.getText(product, priceFromContainer);
             if (!priceText.trim().isEmpty()) {
-                System.out.println(" price from container " + priceText);
                 return priceText.trim().replaceAll("[^0-9]", "");
             }
         }

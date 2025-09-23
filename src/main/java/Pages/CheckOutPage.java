@@ -64,7 +64,7 @@ public class CheckOutPage {
 
         //int ExpectedTotalAmount = totalProductAmountInCartPage+getCashOnDeliveryFeesText();
         int ExpectedTotalAmount = SaveAddedProducts.totalExpectedPrice+getCashOnDeliveryFeesText();
-        System.out.println(" total order amount from checkout page "+ ExpectedTotalAmount);
+        System.out.println(" total order amount from checkout page: "+ ExpectedTotalAmount);
         AssertionHelper.assertEqual(getTotalOrderAmountFromCheckoutPage(),ExpectedTotalAmount);
     }
     public String getAddedProductTitleInCart(WebElement product) {
@@ -103,14 +103,12 @@ public class CheckOutPage {
     public String getPriceAdded(WebElement product) {
         String priceText = ElementHelper.getAttribute(product,productPriceInCartPage,"textContent").trim();
         if (!priceText.isEmpty()) {
-            System.out.println(" price from container " + priceText);
             return normalizeTitle(priceText);
         }
         return "";
     }
 
     public void validateProductsInCart() {
-        System.out.println(" cart text "+ getEmptyCartText().trim());
         String cartText = getEmptyCartText().trim();
         if (cartText.trim().equals("Your Amazon cart is empty")) {
             AssertionHelper.assertEqual(cartText.trim(),
@@ -122,7 +120,6 @@ public class CheckOutPage {
         // Validate each product against expected map
         for (WebElement product : productsInCart) {
             String productTitle = getAddedProductTitleInCart(product);
-            System.out.println(" title from container " + productTitle);
 
             // Check product exists in expected map
             assertProductTitleInCartPage(product);
@@ -130,7 +127,7 @@ public class CheckOutPage {
             int expectedPrice = SaveAddedProducts.getExpectedProducts().get(productTitle);
             assertProductPriceInCartPage(product,expectedPrice);
         }
-        totalProductAmountInCartPage =getTotalAmountFromCartPage();
+        //totalProductAmountInCartPage =getTotalAmountFromCartPage();
         }
 }
 
