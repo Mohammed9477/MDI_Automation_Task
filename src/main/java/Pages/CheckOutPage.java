@@ -21,7 +21,6 @@ public class CheckOutPage {
     private final By productContainerInCartPage = By.xpath("//div[@class='sc-item-content-group']");
     private final By productPriceInCartPage = By.xpath(".//div[@class='sc-item-price-block']//span[contains(@class,'a-offscreen')]");
     private final By productTitleFromCartPage = By.xpath(".//h4//span | .//a//h4");
-    private final By totalAmountInCartPage = By.xpath("//h3[@class='a-spacing-none a-text-normal']//span[@class='a-size-medium a-color-base sc-price sc-white-space-nowrap']");
     private final By emptyCartText = By.xpath("//div[@id='sc-active-cart']//h3");
     private int totalProductAmountInCartPage=0;
 
@@ -38,6 +37,7 @@ public class CheckOutPage {
     public void clickOnProceedToBuyBtn() {
             ElementHelper.click(driver,proceedToBuyBtn);
     }
+
     public void clickOnAddAddressBtn() {
         ElementHelper.click(driver,addAddressBtn);
     }
@@ -61,9 +61,6 @@ public class CheckOutPage {
         return Integer.parseInt(normalizeTitle(ElementHelper.getText(driver, totalOrderAmountFromCheckoutPage)));
     }
     public void assertTotalAmountAfterDeliveryFees() {
-        System.out.println(" total amount from cart page "+ totalProductAmountInCartPage);
-        System.out.println(" cash on delivery fees "+ getCashOnDeliveryFeesText());
-        System.out.println(" total order amount from checkout page "+ getTotalOrderAmountFromCheckoutPage());
 
         int ExpectedTotalAmount = totalProductAmountInCartPage+getCashOnDeliveryFeesText();
         System.out.println(" total order amount from checkout page "+ ExpectedTotalAmount);
@@ -113,7 +110,6 @@ public class CheckOutPage {
 
     public void validateProductsInCart() {
         System.out.println(" cart text "+ getEmptyCartText().trim());
-        System.out.println(" cart text "+ getEmptyCartText());
         String cartText = getEmptyCartText().trim();
         if (cartText.trim().equals("Your Amazon cart is empty")) {
             AssertionHelper.assertEqual(cartText.trim(),
@@ -126,8 +122,7 @@ public class CheckOutPage {
         for (WebElement product : productsInCart) {
             String productTitle = getAddedProductTitleInCart(product);
             System.out.println(" title from container " + productTitle);
-            int productPrice = Integer.parseInt(getPriceAdded(product));;
-            System.out.println(productPrice);
+
             // Check product exists in expected map
             assertProductTitleInCartPage(product);
             // Validate price
