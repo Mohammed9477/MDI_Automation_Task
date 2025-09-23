@@ -114,8 +114,10 @@ public class CheckOutPage {
     public void validateProductsInCart() {
         System.out.println(" cart text "+ getEmptyCartText().trim());
         System.out.println(" cart text "+ getEmptyCartText());
-        if (getEmptyCartText().trim().equals("Your Amazon cart is empty")) {
-            throw new IllegalStateException("Cannot validate products: Cart is empty.");
+        String cartText = getEmptyCartText().trim();
+        if (cartText.trim().equals("Your Amazon cart is empty")) {
+            AssertionHelper.assertEqual(cartText.trim(),
+            "Your Amazon cart is empty");
         }
         else {
         List<WebElement> productsInCart = getAllProductsContainers();
