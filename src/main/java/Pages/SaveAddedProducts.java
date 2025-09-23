@@ -6,7 +6,7 @@ import java.util.Map;
 public class SaveAddedProducts {
     static Map<String, Integer> expectedProducts = new HashMap<>();
     static Map<String, Integer> actualProducts = new HashMap<>();
-
+    static int totalExpectedPrice = 0;
     public static void addExpectedProduct(String name, int price) {
         expectedProducts.put(name, price);
     }

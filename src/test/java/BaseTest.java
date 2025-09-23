@@ -11,6 +11,6 @@ public class BaseTest {
 
     @AfterSuite
     public void tearDownSuite() {
-        //DriverManger.closeDriver(); // Quit browser after all tests
+        DriverManger.closeDriver(); // Quit browser after all tests
     }
 }

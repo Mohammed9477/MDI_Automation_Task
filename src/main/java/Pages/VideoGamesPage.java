@@ -92,6 +92,7 @@ public class VideoGamesPage {
             if (!priceText.isEmpty()&&Integer.parseInt(priceText) < 15000) {
                 addedProducts++;
                 addedProductsFlag = true;
+                SaveAddedProducts.totalExpectedPrice+=Integer.parseInt(priceText);
                 processProductUnder15000(product, Integer.parseInt(priceText));
             }
         }

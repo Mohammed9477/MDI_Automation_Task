@@ -11,7 +11,7 @@ public class LoginPage {
     WebDriver driver;
     private final By userNameField = By.xpath("//input[@autocomplete='username']");
     private final By continueBtn = By.xpath("//input[@class='a-button-input']");
-    private final By passwordField = By.xpath("//input[@id='ap_password']");
+    private final By passwordField = By.xpath("//*[@id='ap_password']");
     private final By signInBtn = By.xpath("//input[@id='signInSubmit']");
 
     public LoginPage() {
@@ -26,7 +26,7 @@ public class LoginPage {
     // Method to click continue button
     public void clickContinue() {
         ElementHelper.click(driver, continueBtn);
-        if (ElementHelper.isElementVisible(driver, continueBtn)) {
+        if (ElementHelper.isElementDisplayed(driver, continueBtn)) {
             ElementHelper.click(driver, continueBtn);
         }
     }

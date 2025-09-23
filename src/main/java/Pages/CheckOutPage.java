@@ -62,7 +62,8 @@ public class CheckOutPage {
     }
     public void assertTotalAmountAfterDeliveryFees() {
 
-        int ExpectedTotalAmount = totalProductAmountInCartPage+getCashOnDeliveryFeesText();
+        //int ExpectedTotalAmount = totalProductAmountInCartPage+getCashOnDeliveryFeesText();
+        int ExpectedTotalAmount = SaveAddedProducts.totalExpectedPrice+getCashOnDeliveryFeesText();
         System.out.println(" total order amount from checkout page "+ ExpectedTotalAmount);
         AssertionHelper.assertEqual(getTotalOrderAmountFromCheckoutPage(),ExpectedTotalAmount);
     }
