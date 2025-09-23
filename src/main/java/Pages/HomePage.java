@@ -40,7 +40,7 @@ public class HomePage {
     }
 
     public void clickOnSignInBtn() {
-                // Handle case if "Continue Shopping" button appears
+        // Handle case if "Continue Shopping" appears
         if (ElementHelper.isElementDisplayed(driver, continueShopping)) {
             ElementHelper.click(driver, continueShopping);
         }

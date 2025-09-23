@@ -5,19 +5,16 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WindowType;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import utilities.config.LoadProperties;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
+
 
 public class DriverManger {
     static WebDriver driver ;
     private static String mainWindow;
-    // get it from properities file
     static String BrowserName= LoadProperties.BROWSER;
     static String URL=LoadProperties.URL;
 
@@ -42,16 +39,7 @@ public class DriverManger {
             options.setExperimentalOption("prefs", prefs);
 
             driver = new ChromeDriver(options);
-        } else if (BrowserName.trim().equalsIgnoreCase("firefox")) {
-            WebDriverManager.firefoxdriver().setup();
-            driver = new FirefoxDriver();
-        } else if (BrowserName.trim().equalsIgnoreCase("edge")) {
-            WebDriverManager.edgedriver().setup();
-            driver = new EdgeDriver();
-        } else if (BrowserName.trim().equalsIgnoreCase("remote")) {
-
-            //      driver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"));
-        }else{
+        } else{
             System.out.print(" browser name not correct!!");
         }
         driver.get(URL);

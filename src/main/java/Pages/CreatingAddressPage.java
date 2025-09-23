@@ -7,8 +7,7 @@ import utilities.driverManger.DriverManger;
 
 public class CreatingAddressPage {
     WebDriver  driver;
-    private final By yourAddressLink = By.xpath("//a[@id='nav_prefetch_youraddresses']");
-    private final By addAddressLink = By.xpath("//div[@class='a-column a-span4 a-spacing-none a-spacing-top-mini address-column']//a");
+
     private final By fullNameField = By.xpath("//input[@id='address-ui-widgets-enterAddressFullName']");
     private final By phoneNumberField = By.xpath("//input[@id='address-ui-widgets-enterAddressPhoneNumber']");
     private final By streetAddressField = By.xpath("//input[@id='address-ui-widgets-enterAddressLine1']");
@@ -23,13 +22,7 @@ public class CreatingAddressPage {
     public CreatingAddressPage() {
         this.driver = DriverManger.getDriver();
     }
-    // Methods for interacting with elements
-    public void clickOnYourAddressLink() {
-        ElementHelper.click(driver,yourAddressLink);
-    }
-    public void clickOnAddAddressLink() {
-        ElementHelper.click(driver,addAddressLink);
-    }
+
     public void enterFullName(String fullName) {
 
         ElementHelper.sendText(fullName, driver, fullNameField);

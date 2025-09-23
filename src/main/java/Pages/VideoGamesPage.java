@@ -12,7 +12,7 @@ import java.util.List;
 
 public class VideoGamesPage {
     WebDriver driver;
-    private final By firstProductPrice = By.xpath("//div[@data-cy='price-recipe']//span[@class='a-price-whole']");
+
     private final By priceFromContainer = By.xpath(".//span[@class='a-price-whole']");
     private final By secondaryPriceFromContainer = By.xpath(".//span[text()='No featured offers available']/following::span[@class='a-color-base'][1]");
     private final By addToCartListing = By.xpath(".//button[@name='submit.addToCart']");
@@ -25,7 +25,7 @@ public class VideoGamesPage {
     private final By seeAllBuyingOptionsBtn = By.xpath("//a[@class='a-button-text' and contains(text(),'See All ')]");
     private final By addToCartOfBuyingOptionsBtn = By.xpath("//input[@name='submit.addToCart']");
     private final By productTitleFromProductsPage = By.xpath(".//h2//span | .//a//h2");
-    private final By productTitleFromCartPage = By.xpath(".//h4//span | .//a//h4");
+
     // Link attribute
     private final By productLinkFromContainer = By.xpath(".//a[contains(@class,'a-link-normal')]");
     // new locators
@@ -36,10 +36,6 @@ public class VideoGamesPage {
         this.driver = DriverManger.getDriver();
     }
 
-    // get all elements price
-    public List<WebElement> getAllProductsPrice() {
-        return ElementHelper.findElements(driver, firstProductPrice);
-    }
     // get all products containers
     public List<WebElement> getAllProductsContainers() {
         return ElementHelper.findElements(driver, productContainers);
@@ -58,7 +54,6 @@ public class VideoGamesPage {
         if (ElementHelper.isElementVisible(product, priceFromContainer)) {
             String priceText = ElementHelper.getText(product, priceFromContainer);
             if (!priceText.trim().isEmpty()) {
-                System.out.println(" price from container " + priceText);
                 return priceText.trim().replaceAll("[^0-9]", "");
             }
         }
@@ -94,12 +89,12 @@ public class VideoGamesPage {
         for (WebElement product : products) {
             String priceText = getProductPrice(product);
             if (!priceText.isEmpty()&&Integer.parseInt(priceText) < 15000) {
-                processProductUnder15000(product, Integer.parseInt(priceText));
                 addedProducts++;
                 addedProductsFlag = true;
+                SaveAddedProducts.totalExpectedPrice+=Integer.parseInt(priceText);
+                processProductUnder15000(product, Integer.parseInt(priceText));
             }
         }
-
         if (!addedProductsFlag) {
             clickOnNextPageBtn();
         }
@@ -113,8 +108,7 @@ public class VideoGamesPage {
         if (added) {
             String productName = ElementHelper.getText(product, productTitleFromProductsPage).trim();
             SaveAddedProducts.addExpectedProduct(productName, price);
-            System.out.println("✅ Product added to cart successfully. Name: " + productName + " | Price: " + price);
-            System.out.println("✅ Product added to cart successfully. Price: " + price);
+
         }
 
     }
@@ -151,7 +145,7 @@ public class VideoGamesPage {
         }
         assertOnAddedToCartText();
     }
-    // Click on Buying Options and add to cart
+
     public void clickOnBuyingOptionsAndAddToCart() {
         ElementHelper.click(driver, seeAllBuyingOptionsBtn);
         ElementHelper.click(driver, addToCartOfBuyingOptionsBtn);
