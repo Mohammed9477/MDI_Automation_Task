@@ -5,79 +5,92 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WindowType;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import utilities.config.LoadProperties;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class DriverManger {
-    static WebDriver driver ;
-    private static String mainWindow;
-    static String BrowserName= LoadProperties.BROWSER;
-    static String URL=LoadProperties.URL;
+    private static final ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+    private static final ThreadLocal<String> mainWindow = new ThreadLocal<>();
 
-    public  static  void initiation() {
+    public static void initiation() {
+        String browser = LoadProperties.BROWSER.trim();
+        WebDriver webDriver;
 
-        if (BrowserName.trim().equalsIgnoreCase("chrome")) {
+        if (browser.equalsIgnoreCase("chrome")) {
             WebDriverManager.chromedriver().setup();
-            ChromeOptions options = new ChromeOptions();
-            options.addArguments("--disable-notifications");
-            options.addArguments("--disable-popup-blocking");
-            options.addArguments("--start-maximized");
-            options.addArguments("--disable-blink-features=AutomationControlled");
-            options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"});
-            // incognito mode
-            //options.addArguments("--incognito");
-            Map<String, Object> prefs = new HashMap<>();
-            prefs.put("credentials_enable_service", false);
-            prefs.put("profile.password_manager_enabled", false);
-            // Disable autofill for addresses
-            prefs.put("profile.default_content_setting_values.autofill", 2);
-            prefs.put("profile.default_content_setting_values.form_autofill", 2);
-            options.setExperimentalOption("prefs", prefs);
-
-            driver = new ChromeDriver(options);
-        } else{
-            System.out.print(" browser name not correct!!");
+            webDriver = new ChromeDriver(buildChromeOptions());
+        } else if (browser.equalsIgnoreCase("firefox")) {
+            WebDriverManager.firefoxdriver().setup();
+            webDriver = new FirefoxDriver();
+        } else if (browser.equalsIgnoreCase("edge")) {
+            WebDriverManager.edgedriver().setup();
+            webDriver = new EdgeDriver();
+        } else {
+            throw new IllegalArgumentException("Unsupported browser name: " + browser);
         }
-        driver.get(URL);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-        driver.manage().window().maximize();
-        driver.manage().deleteAllCookies();
 
-        mainWindow = driver.getWindowHandle();
+        webDriver.manage().window().maximize();
+        webDriver.manage().deleteAllCookies();
+        webDriver.get(LoadProperties.URL);
+        driver.set(webDriver);
+        mainWindow.set(webDriver.getWindowHandle());
     }
+
+    private static ChromeOptions buildChromeOptions() {
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--disable-notifications");
+        options.addArguments("--disable-popup-blocking");
+        options.addArguments("--start-maximized");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"});
+
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.default_content_setting_values.autofill", 2);
+        prefs.put("profile.default_content_setting_values.form_autofill", 2);
+        options.setExperimentalOption("prefs", prefs);
+        return options;
+    }
+
     public static String getMainWindow() {
-        return mainWindow;
+        return mainWindow.get();
     }
-    public  static WebDriver  getDriver(){
-        if (driver==null){
+
+    public static WebDriver getDriver() {
+        if (driver.get() == null) {
             initiation();
         }
-        return driver;
-    }
-    public static  void  closeDriver(){
-        driver.quit();
+        return driver.get();
     }
 
-    // open new tab
+    public static void closeDriver() {
+        if (driver.get() != null) {
+            driver.get().quit();
+            driver.remove();
+            mainWindow.remove();
+        }
+    }
+
     public static void openNewTab(String url) {
-        driver.switchTo().newWindow(WindowType.TAB);
-        driver.get(url);
-        // Switch to the new tab
-        for (String window : driver.getWindowHandles()) {
-            if (!window.equals(mainWindow)) {
-                driver.switchTo().window(window);
+        WebDriver webDriver = getDriver();
+        webDriver.switchTo().newWindow(WindowType.TAB);
+        webDriver.get(url);
+        for (String window : webDriver.getWindowHandles()) {
+            if (!window.equals(mainWindow.get())) {
+                webDriver.switchTo().window(window);
                 break;
             }
         }
     }
 
     public static void closeCurrentTabAndBackToMain() {
-        driver.close();
-        driver.switchTo().window(mainWindow);
+        WebDriver webDriver = getDriver();
+        webDriver.close();
+        webDriver.switchTo().window(mainWindow.get());
     }
-
 }
